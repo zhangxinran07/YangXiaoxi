@@ -28,3 +28,6 @@ local/
 !/reference/resonance/*.csv
 !/reference/resonance/response.png
 !/reference/resonance/synthetic.npz
+!/reference/perc1/*.csv
+!/reference/perc1/comparison.png
+!/reference/perc1/simulated.npz

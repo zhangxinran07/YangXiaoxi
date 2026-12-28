@@ -1,0 +1,78 @@
+[
+ {
+  "tag": "pq_ai",
+  "profile": "pq",
+  "kind": "ai",
+  "duration": 40
+ },
+ {
+  "tag": "ups_ai",
+  "profile": "ups",
+  "kind": "ai",
+  "duration": 40
+ },
+ {
+  "tag": "z_burst",
+  "profile": "z",
+  "kind": "burst",
+  "amp": 5,
+  "freq": 1,
+  "duration": 10
+ },
+ {
+  "tag": "droop_burst",
+  "profile": "droop",
+  "kind": "burst",
+  "amp": 5,
+  "freq": 1,
+  "duration": 10
+ },
+ {
+  "tag": "pq_sag1500",
+  "profile": "pq",
+  "kind": "sag",
+  "amp": 1500,
+  "duration": 0.08,
+  "dt": 0.002
+ },
+ {
+  "tag": "ups_sag1500",
+  "profile": "ups",
+  "kind": "sag",
+  "amp": 1500,
+  "duration": 0.08,
+  "dt": 0.002
+ },
+ {
+  "tag": "pq_sagfine",
+  "profile": "pq",
+  "kind": "sag",
+  "amp": 3500,
+  "duration": 0.08,
+  "dt": 0.001
+ },
+ {
+  "tag": "ups_sagfine",
+  "profile": "ups",
+  "kind": "sag",
+  "amp": 3500,
+  "duration": 0.08,
+  "dt": 0.001
+ },
+ {
+  "tag": "pq_sagshort",
+  "profile": "pq",
+  "kind": "sag",
+  "amp": 3500,
+  "duration": 0.012,
+  "dt": 0.002
+ },
+ {
+  "tag": "ups_sagshort",
+  "profile": "ups",
+  "kind": "sag",
+  "amp": 3500,
+  "duration": 0.012,
+  "dt": 0.002
+ }
+]

@@ -1,0 +1,46 @@
+[
+ {
+  "tag": "base",
+  "profile": "pq"
+ },
+ {
+  "tag": "ups",
+  "profile": "ups"
+ },
+ {
+  "tag": "quiet",
+  "profile": "ups",
+  "kind": "quiet"
+ },
+ {
+  "tag": "pqFine",
+  "profile": "pq",
+  "dt": 0.001
+ },
+ {
+  "tag": "upsFine",
+  "profile": "ups",
+  "dt": 0.001
+ },
+ {
+  "tag": "fast",
+  "profile": "fast"
+ },
+ {
+  "tag": "slow",
+  "profile": "slow"
+ },
+ {
+  "tag": "droop",
+  "profile": "droop"
+ },
+ {
+  "tag": "z",
+  "profile": "z"
+ },
+ {
+  "tag": "input",
+  "profile": "ups",
+  "kind": "var_test"
+ }
+]

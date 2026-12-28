@@ -32,13 +32,15 @@ def set_p(bus, mw):
     call(p.load_chng_6, bus, '2', [], [float(mw), 0., 0., 0., 0., 0., _f, _f])
 
 
-def setup(scale, dt, scheme='margin', filter_time=None):
+def setup(scale, dt, scheme='margin', filter_time=None, station=None):
     call(p.case, 'base.sav')
     mw = MEAN * scale
     for bus in BUSES:
         if p.loddt2(bus, '2', 'MVA', 'ACT')[0] == 0:
             raise ValueError('ID 2 in use')
         call(p.load_data_6, bus, '2', [1,_i,_i,_i,1,_i,_i], [0.]*8)
+    if station is not None:
+        station.add_probes()
     gb = call(p.amachint, -1, 4, ['NUMBER'])[0]
     gen, limit, mbase = np.asarray(call(p.amachreal, -1, 4, ['PGEN','PMAX','MBASE']))
     headroom = np.maximum(0, np.minimum(limit, .9*mbase)-gen)
@@ -82,6 +84,8 @@ def setup(scale, dt, scheme='margin', filter_time=None):
         call(p.voltage_channel, [-1,-1,-1,b], f'V{b}')
     for a,b in LINES:
         call(p.branch_p_channel, [-1,-1,-1,a,b], '1', f'L{a}_{b}')
+    if station is not None:
+        station.attach(meta)
     call(p.strt_2, [0,1], str(Path.cwd()/'data.out'))
     return meta
 

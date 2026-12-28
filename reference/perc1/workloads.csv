@@ -1,0 +1,3 @@
+case,profile,dt_ms,aggregate_mean_MW,aggregate_sd_MW,V20_min,L16_17_sd_MW,speed_sd_mHz,peak_speed_mHz
+pq_ai,pq,2,733.492963,44.2068716,0.96598351,11.3106438,3.23894759,19.6401
+ups_ai,ups,2,733.506248,44.1448981,0.966026247,11.3040151,3.20249603,19.3630929

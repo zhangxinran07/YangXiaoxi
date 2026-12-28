@@ -1,0 +1,148 @@
+[
+ {
+  "tag": "pq_700",
+  "profile": "pq",
+  "kind": "tone",
+  "freq": 0.7,
+  "amp": 5,
+  "duration": 20
+ },
+ {
+  "tag": "pq_1020",
+  "profile": "pq",
+  "kind": "tone",
+  "freq": 1.02,
+  "amp": 5,
+  "duration": 20
+ },
+ {
+  "tag": "pq_1038",
+  "profile": "pq",
+  "kind": "tone",
+  "freq": 1.038,
+  "amp": 5,
+  "duration": 20
+ },
+ {
+  "tag": "pq_1500",
+  "profile": "pq",
+  "kind": "tone",
+  "freq": 1.5,
+  "amp": 5,
+  "duration": 20
+ },
+ {
+  "tag": "ups_700",
+  "profile": "ups",
+  "kind": "tone",
+  "freq": 0.7,
+  "amp": 5,
+  "duration": 20
+ },
+ {
+  "tag": "ups_1020",
+  "profile": "ups",
+  "kind": "tone",
+  "freq": 1.02,
+  "amp": 5,
+  "duration": 20
+ },
+ {
+  "tag": "ups_1038",
+  "profile": "ups",
+  "kind": "tone",
+  "freq": 1.038,
+  "amp": 5,
+  "duration": 20
+ },
+ {
+  "tag": "ups_1500",
+  "profile": "ups",
+  "kind": "tone",
+  "freq": 1.5,
+  "amp": 5,
+  "duration": 20
+ },
+ {
+  "tag": "pq_burst2000",
+  "profile": "pq",
+  "kind": "burst",
+  "dt": 0.002,
+  "amp": 5,
+  "freq": 1,
+  "duration": 10
+ },
+ {
+  "tag": "ups_burst2000",
+  "profile": "ups",
+  "kind": "burst",
+  "dt": 0.002,
+  "amp": 5,
+  "freq": 1,
+  "duration": 10
+ },
+ {
+  "tag": "pq_burst1000",
+  "profile": "pq",
+  "kind": "burst",
+  "dt": 0.001,
+  "amp": 5,
+  "freq": 1,
+  "duration": 10
+ },
+ {
+  "tag": "ups_burst1000",
+  "profile": "ups",
+  "kind": "burst",
+  "dt": 0.001,
+  "amp": 5,
+  "freq": 1,
+  "duration": 10
+ },
+ {
+  "tag": "pq_burst500",
+  "profile": "pq",
+  "kind": "burst",
+  "dt": 0.0005,
+  "amp": 5,
+  "freq": 1,
+  "duration": 10
+ },
+ {
+  "tag": "ups_burst500",
+  "profile": "ups",
+  "kind": "burst",
+  "dt": 0.0005,
+  "amp": 5,
+  "freq": 1,
+  "duration": 10
+ },
+ {
+  "tag": "pq_sag3500",
+  "profile": "pq",
+  "kind": "sag",
+  "amp": 3500,
+  "duration": 0.08
+ },
+ {
+  "tag": "ups_sag3500",
+  "profile": "ups",
+  "kind": "sag",
+  "amp": 3500,
+  "duration": 0.08
+ },
+ {
+  "tag": "pq_sag6500",
+  "profile": "pq",
+  "kind": "sag",
+  "amp": 6500,
+  "duration": 0.08
+ },
+ {
+  "tag": "ups_sag6500",
+  "profile": "ups",
+  "kind": "sag",
+  "amp": 6500,
+  "duration": 0.08
+ }
+]
