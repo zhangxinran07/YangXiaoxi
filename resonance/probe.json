@@ -1,0 +1,37 @@
+[
+ {
+  "tag": "b20"
+ },
+ {
+  "tag": "b4",
+  "bus": 4
+ },
+ {
+  "tag": "b21",
+  "bus": 21
+ },
+ {
+  "tag": "zero",
+  "scale": 0
+ },
+ {
+  "tag": "half",
+  "scale": 0.5
+ },
+ {
+  "tag": "quiet",
+  "kind": "quiet"
+ },
+ {
+  "tag": "small",
+  "amp": 5
+ },
+ {
+  "tag": "fine",
+  "dt": 0.001
+ },
+ {
+  "tag": "alt",
+  "scheme": "sqrt"
+ }
+]

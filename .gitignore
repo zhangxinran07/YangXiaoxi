@@ -25,3 +25,6 @@ results/
 local/
 .DS_Store
 !/reference/*.csv
+!/reference/resonance/*.csv
+!/reference/resonance/response.png
+!/reference/resonance/synthetic.npz

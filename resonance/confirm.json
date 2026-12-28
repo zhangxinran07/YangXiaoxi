@@ -1,0 +1,122 @@
+[
+ {
+  "tag": "burst2000_0",
+  "kind": "burst",
+  "freq": 1.0,
+  "amp": 5.0,
+  "duration": 10.0,
+  "dt": 0.002,
+  "scale": 0
+ },
+ {
+  "tag": "burst2000_1",
+  "kind": "burst",
+  "freq": 1.0,
+  "amp": 5.0,
+  "duration": 10.0,
+  "dt": 0.002,
+  "scale": 1
+ },
+ {
+  "tag": "burst1000_0",
+  "kind": "burst",
+  "freq": 1.0,
+  "amp": 5.0,
+  "duration": 10.0,
+  "dt": 0.001,
+  "scale": 0
+ },
+ {
+  "tag": "burst1000_1",
+  "kind": "burst",
+  "freq": 1.0,
+  "amp": 5.0,
+  "duration": 10.0,
+  "dt": 0.001,
+  "scale": 1
+ },
+ {
+  "tag": "burst500_0",
+  "kind": "burst",
+  "freq": 1.0,
+  "amp": 5.0,
+  "duration": 10.0,
+  "dt": 0.0005,
+  "scale": 0
+ },
+ {
+  "tag": "burst500_1",
+  "kind": "burst",
+  "freq": 1.0,
+  "amp": 5.0,
+  "duration": 10.0,
+  "dt": 0.0005,
+  "scale": 1
+ },
+ {
+  "tag": "burst250_0",
+  "kind": "burst",
+  "freq": 1.0,
+  "amp": 5.0,
+  "duration": 10.0,
+  "dt": 0.00025,
+  "scale": 0
+ },
+ {
+  "tag": "burst250_1",
+  "kind": "burst",
+  "freq": 1.0,
+  "amp": 5.0,
+  "duration": 10.0,
+  "dt": 0.00025,
+  "scale": 1
+ },
+ {
+  "tag": "check700",
+  "kind": "tone",
+  "freq": 0.7,
+  "amp": 5.0,
+  "dt": 0.0005,
+  "duration": 16.0
+ },
+ {
+  "tag": "check1020",
+  "kind": "tone",
+  "freq": 1.02,
+  "amp": 5.0,
+  "dt": 0.0005,
+  "duration": 16.0
+ },
+ {
+  "tag": "check1500",
+  "kind": "tone",
+  "freq": 1.5,
+  "amp": 5.0,
+  "dt": 0.0005,
+  "duration": 16.0
+ },
+ {
+  "tag": "linearFull",
+  "kind": "astr"
+ },
+ {
+  "tag": "linearZero",
+  "scale": 0,
+  "kind": "astr"
+ },
+ {
+  "tag": "linearHalf",
+  "scale": 0.5,
+  "kind": "astr"
+ },
+ {
+  "tag": "linearSmall",
+  "kind": "astr",
+  "perturb": 0.001
+ },
+ {
+  "tag": "linearTiny",
+  "kind": "astr",
+  "perturb": 0.0001
+ }
+]

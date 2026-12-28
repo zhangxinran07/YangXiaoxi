@@ -1,0 +1,115 @@
+[
+ {
+  "tag": "s700",
+  "kind": "tone",
+  "freq": 0.7,
+  "amp": 5
+ },
+ {
+  "tag": "s900",
+  "kind": "tone",
+  "freq": 0.9,
+  "amp": 5
+ },
+ {
+  "tag": "s980",
+  "kind": "tone",
+  "freq": 0.98,
+  "amp": 5
+ },
+ {
+  "tag": "s1020",
+  "kind": "tone",
+  "freq": 1.02,
+  "amp": 5
+ },
+ {
+  "tag": "s1038",
+  "kind": "tone",
+  "freq": 1.038,
+  "amp": 5
+ },
+ {
+  "tag": "s1100",
+  "kind": "tone",
+  "freq": 1.1,
+  "amp": 5
+ },
+ {
+  "tag": "s1250",
+  "kind": "tone",
+  "freq": 1.25,
+  "amp": 5
+ },
+ {
+  "tag": "s1500",
+  "kind": "tone",
+  "freq": 1.5,
+  "amp": 5
+ },
+ {
+  "tag": "tone4",
+  "kind": "tone",
+  "bus": 4,
+  "amp": 5,
+  "freq": 1.02
+ },
+ {
+  "tag": "tone21",
+  "kind": "tone",
+  "bus": 21,
+  "amp": 5,
+  "freq": 1.02
+ },
+ {
+  "tag": "tone0",
+  "kind": "tone",
+  "bus": 0,
+  "amp": 5,
+  "freq": 1.02
+ },
+ {
+  "tag": "tone10",
+  "kind": "tone",
+  "amp": 10,
+  "freq": 1.02
+ },
+ {
+  "tag": "toneFine",
+  "kind": "tone",
+  "dt": 0.001,
+  "amp": 5,
+  "freq": 1.02
+ },
+ {
+  "tag": "zeroFine",
+  "dt": 0.001,
+  "scale": 0
+ },
+ {
+  "tag": "halfFine",
+  "dt": 0.001,
+  "scale": 0.5
+ },
+ {
+  "tag": "extraFine",
+  "dt": 0.0005
+ },
+ {
+  "tag": "zeroExtraFine",
+  "dt": 0.0005,
+  "scale": 0
+ },
+ {
+  "tag": "zeroSmall",
+  "scale": 0,
+  "amp": 5
+ },
+ {
+  "tag": "ai",
+  "kind": "ai",
+  "duration": 40,
+  "bus": 0,
+  "period": 0.01
+ }
+]
