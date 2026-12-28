@@ -13,7 +13,7 @@ TABLE.mkdir(exist_ok=True,parents=True)
 
 def save(key,rows):
     df = pd.DataFrame(rows)
-    df.to_csv(TABLE/f'{key}.csv',index=False,float_format='%.8g')
+    df.to_csv(TABLE/f'{key}.csv',index=False,float_format='%.8g',lineterminator='\n')
     return df
 
 
