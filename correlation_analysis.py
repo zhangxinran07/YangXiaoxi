@@ -3,6 +3,7 @@
 # 输出：correlation_results/ 下的 png 和 csv
 
 import os
+import re
 import numpy as np
 import pandas as pd
 import matplotlib
@@ -17,7 +18,7 @@ def _find_load_p_columns(df, buses):
     """从 df 列名中自动找每条母线的有功负荷通道，例如 BUS4 S P / BUS4 PLOAD。"""
     cols = []
     for b in buses:
-        cand = [c for c in df.columns if f'BUS{b}' in str(c).upper()]
+        cand = [c for c in df.columns if re.search(rf'\bBUS\s*{b}\b', str(c).upper())]
         injected = [c for c in cand
                     if 'INJECT' in str(c).upper()
                     and 'Q' not in str(c).upper()]
@@ -66,7 +67,7 @@ def _plot_corr(R, labels, title, path):
     plt.close(fig)
 
 
-def analyze_ai_load_correlation(df, buses=(4, 12, 15), out_dir=out_dir,
+def analyze_ai_load_correlation(df, buses=(4, 20, 21), out_dir=out_dir,
                                 fs=None, load_cols=None, bands=None):
     """
     df: PSSE 返回的 DataFrame，第一列时间，其余为通道
@@ -87,11 +88,18 @@ def analyze_ai_load_correlation(df, buses=(4, 12, 15), out_dir=out_dir,
     X = df[load_cols].to_numpy(dtype=float)
 
     # 去重、按均匀时间网格重采样，保证 Welch/CSD 等间隔
-    t, idx = np.unique(t, return_index=True)
-    X = X[idx, :]
+    if len(t) < 16 or not np.isfinite(t).all() or not np.isfinite(X).all():
+        raise ValueError("Need at least 16 finite samples")
+    # Prefer post-event samples for duplicate time stamps.
+    t, idx = np.unique(t[::-1], return_index=True)
+    X = X[::-1][idx, :]
+    if len(t) < 16 or np.any(np.std(X, axis=0) == 0):
+        raise ValueError("Insufficient times or constant load channel")
     dt = np.median(np.diff(t))
     if fs is None:
         fs = 1.0 / dt
+    elif not np.isclose(fs * dt, 1.0):
+        raise ValueError("fs does not match the time axis")
     t_u = np.arange(t[0], t[-1] + 0.5 * dt, dt)
     X_u = np.column_stack([np.interp(t_u, t, X[:, i]) for i in range(X.shape[1])])
     Xc = X_u - X_u.mean(axis=0, keepdims=True)
@@ -109,12 +117,14 @@ def analyze_ai_load_correlation(df, buses=(4, 12, 15), out_dir=out_dir,
     noverlap = nper // 2
     f, Pxx = welch(Xc, fs=fs, nperseg=nper, noverlap=noverlap,
                    detrend='constant', axis=0)
+    cross = {}
     gamma_pairs = []
     for i in range(len(buses)):
         for j in range(i + 1, len(buses)):
             _, Pxy = csd(Xc[:, i], Xc[:, j], fs=fs, nperseg=nper,
                          noverlap=noverlap,
                          detrend='constant')
+            cross[i, j] = Pxy
             den = np.maximum(Pxx[:, i] * Pxx[:, j], 1e-30)
             gamma_pairs.append(np.abs(Pxy) ** 2 / den)
     gamma_avg = np.mean(gamma_pairs, axis=0)
@@ -128,24 +138,23 @@ def analyze_ai_load_correlation(df, buses=(4, 12, 15), out_dir=out_dir,
     band_mats = {}
     for name, (lo, hi) in bands.items():
         hi = min(hi, fs / 2.0 * 0.95)
-        mask = (f >= lo) & (f <= hi)
+        # Real cross-power = zero-lag covariance. Half-open bands avoid double counting.
+        mask = (f >= lo) & (f < hi)
+        if not np.any(mask):
+            raise ValueError(f"No Welch bin in {name}. Increase the record length.")
+        powers = Pxx[mask].sum(axis=0)
+        if np.any(powers <= 0):
+            raise ValueError(f"Zero band power in {name}")
         C = np.eye(len(buses))
-        for i in range(len(buses)):
-            for j in range(i + 1, len(buses)):
-                _, Pxy = csd(Xc[:, i], Xc[:, j], fs=fs, nperseg=nper,
-                             noverlap=noverlap,
-                             detrend='constant')
-                num = abs(np.trapz(Pxy[mask], f[mask]))
-                den = np.sqrt(np.trapz(Pxx[mask, i], f[mask]) *
-                              np.trapz(Pxx[mask, j], f[mask]))
-                C[i, j] = C[j, i] = num / max(den, 1e-30)
+        for (i, j), Pxy in cross.items():
+            C[i, j] = C[j, i] = Pxy[mask].real.sum() / np.sqrt(powers[i] * powers[j])
         w_b, _, rho_s_b, r_eff_b = _modal_metrics(C)
         band_mats[name] = C
         band_metrics[name] = {'rho_s': rho_s_b, 'r_eff': r_eff_b}
         pd.DataFrame(C, index=labels, columns=labels).to_csv(
             os.path.join(out_dir, f'bandlimited_correlation_{name}.csv'), float_format='%.6f')
 
-    # 5) 聚合方差放大
+    # 5) 聚合标准差和方差放大
     P_agg = X_u.sum(axis=1)
     sigma_agg = np.std(P_agg, ddof=1)
     sigma_ind = np.sqrt(np.sum(np.var(X_u, axis=0, ddof=1)))
@@ -158,7 +167,7 @@ def analyze_ai_load_correlation(df, buses=(4, 12, 15), out_dir=out_dir,
     ])
     metrics.to_csv(os.path.join(out_dir, 'metrics.csv'), index=False, float_format='%.6f')
     pd.DataFrame([{'sigma_agg': sigma_agg, 'sigma_independent': sigma_ind,
-                   'agg_ratio': agg_ratio}]).to_csv(
+                   'agg_ratio': agg_ratio, 'variance_ratio': agg_ratio**2}]).to_csv(
         os.path.join(out_dir, 'aggregate_variance.csv'), index=False, float_format='%.6f')
 
     # 6) 绘图
@@ -167,7 +176,7 @@ def analyze_ai_load_correlation(df, buses=(4, 12, 15), out_dir=out_dir,
     for i, lab in enumerate(labels):
         ax.plot(t_u, X_u[:, i], lw=0.8, label=lab)
     ax.set_xlabel('Time (s)')
-    ax.set_ylabel('Active load (MW)')
+    ax.set_ylabel('Active load (p.u.)')
     ax.set_title('AI data center active load trajectories')
     ax.legend()
     fig.tight_layout()
@@ -210,6 +219,6 @@ def analyze_ai_load_correlation(df, buses=(4, 12, 15), out_dir=out_dir,
         'load_cols': load_cols, 'fs': fs,
         'R': R, 'rho_s_full': rho_s_full, 'r_eff_full': r_eff_full,
         'band_mats': band_mats, 'band_metrics': band_metrics,
-        'sigma_agg': sigma_agg, 'sigma_ind': sigma_ind, 'agg_ratio': agg_ratio,
+        'sigma_agg': sigma_agg, 'sigma_ind': sigma_ind, 'agg_ratio': agg_ratio, 'variance_ratio': agg_ratio**2,
         'out_dir': out_dir
     }

@@ -24,3 +24,4 @@ feature_analysis_result/
 results/
 local/
 .DS_Store
+!/reference/*.csv

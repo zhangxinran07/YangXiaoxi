@@ -1,6 +1,10 @@
 import numpy as np
 import pandas as pd
+import matplotlib
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from load_signals import measured_series
+import argparse
 import os
 from scipy.linalg import lstsq
 from scipy.signal import detrend, butter, filtfilt
@@ -11,13 +15,23 @@ plt.rcParams['axes.unicode_minus'] = False
 
 # ---------------- 1. 读取与预处理 ----------------
 script_dir = os.path.dirname(os.path.abspath(__file__))
-csv_path = os.path.join(script_dir, 'dc_load_signal001.csv')
-df = pd.read_csv(csv_path)
-signal = df['total_load_MW'].values.astype(float)
+parser = argparse.ArgumentParser(description="Estimate load features from MW readings.")
+parser.add_argument("csv", nargs="?", default=os.path.join(script_dir, "dc_load_signal.csv"))
+parser.add_argument("--order", type=int, default=10)
+parser.add_argument("--out", default=os.path.join(script_dir, "feature_analysis_result"))
+args = parser.parse_args()
+times, observed, actual = measured_series(args.csv)
 dt = 0.1
 fs = 1 / dt
-N = len(signal)
-t = np.arange(N) * dt
+t = np.arange(int(np.floor(times[-1]/dt)) + 1) * dt
+signal = np.interp(t, times, observed)
+N = len(t)
+if not 1 < args.order < N // 5:
+    raise ValueError("Choose an order >= 2 and provide a longer sequence")
+if not actual:
+    print("No timestamp column. Assuming a uniform 10 Hz grid.")
+if np.max(np.diff(times)) > 0.5:
+    print("Warning: gaps over 0.5 s interpolated for descriptive analysis only.")
 
 # 去均值 + 去线性趋势
 x_detrend = detrend(signal - np.mean(signal))
@@ -59,15 +73,17 @@ def prony(x, p, dt):
     y = x[p:]
     a, _, _, _ = lstsq(X, y)
     roots = np.roots(np.concatenate(([1], -a)))          # 特征多项式
-    Z = np.array([roots**n for n in range(N)])           # Vandermonde
+    Z = np.vander(roots, N, increasing=True).T
+    if not np.isfinite(Z).all():
+        raise ValueError("Unstable Prony fit. Reduce order or shorten the window.")           # Vandermonde
     R, _, _, _ = lstsq(Z, x)
     return roots, R
 
-p = 10                                                   # 【修改】模型阶数从 20 降为 10，减少噪声引起的伪模式
+p = args.order
 roots, R = prony(x, p, dt)
 
 # 离散极点 -> 连续时间参数
-s = np.log(roots) / dt
+s = np.log(roots.astype(complex)) / dt
 freqs_p = np.imag(s) / (2 * np.pi)
 damping = -np.real(s) / np.abs(s)
 amps = np.abs(R)
@@ -96,7 +112,7 @@ if len(pseudo_norm) > 0:
 
 # ---------------- 5. 输出文件夹与绘图 ----------------
 script_dir = os.path.dirname(os.path.abspath(__file__))
-out_dir = os.path.join(script_dir, 'feature_analysis_result')
+out_dir = args.out
 os.makedirs(out_dir, exist_ok=True)
 
 fig, axes = plt.subplots(2, 2, figsize=(12, 8))
@@ -128,14 +144,17 @@ plt.savefig(os.path.join(out_dir, 'analysis_plots.png'), dpi=150)
 plt.close()
 
 # ---------------- 6. 保存参数 ----------------
-params = {'FFT_peak_freq_Hz': f_peak, 'FFT_peak_amp': a_peak}
+params = {"source_samples": len(observed), "source_end_s": times[-1],
+          "timestamp_available": actual, "max_interval_s": np.max(np.diff(times)),
+          "gaps_over_0.5s": np.count_nonzero(np.diff(times) > 0.5),
+          "prony_order": p, "FFT_peak_freq_Hz": f_peak, "FFT_peak_amp_MW": a_peak}
 for k, v in band_energy.items():
     params[f'FFT_band_energy_{k}'] = v
 
 prony_df = pd.DataFrame({
     'Frequency_Hz': freqs_p,
     'Damping_Ratio': damping,
-    'Amplitude': amps,
+    'Residue_abs_MW': amps,
     'Phase_rad': phases,
     'Pseudo_Energy_Norm': pseudo_norm
 })

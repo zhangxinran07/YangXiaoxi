@@ -15,13 +15,13 @@ ANALYSIS_START = 50.0
 ANALYSIS_END = 200.0
 LOAD_BUSES = (4, 20, 21)
 VOLTAGE_BUSES = (2, 3, 4, 14, 16, 17, 20, 21, 22)
-LINES = ((16, 17), (2, 3), (3, 4), (4, 14), (21, 22))
+LINES = ((16, 17), (16, 19), (17, 18), (2, 3), (3, 4), (4, 14), (21, 22))
 
 
 def _match_load_column(columns, bus):
     matches = [
         column for column in columns
-        if f'BUS{bus}' in str(column).upper()
+        if re.search(rf'\bBUS\s*{bus}\b', str(column).upper())
         and 'INJECT' in str(column).upper()
         and 'P' in str(column).upper()
         and 'Q' not in str(column).upper()
@@ -141,14 +141,11 @@ def _prony_modes(label, category, centered, frequencies, spectrum, dt, order=20)
     natural_frequency = np.abs(continuous_poles)
     mode_frequency = np.imag(continuous_poles) / (2.0 * np.pi)
     damping = -np.real(continuous_poles) / np.maximum(natural_frequency, 1e-12)
-    stable = (
+    in_band = (
         (mode_frequency > 0.01)
         & (mode_frequency <= 30.0)
-        & (np.abs(roots) < 1.0)
-        & (damping > 0.0)
-        & (damping <= 1.0)
     )
-    indices = np.flatnonzero(stable)
+    indices = np.flatnonzero(in_band)
     indices = sorted(indices, key=lambda i: abs(mode_frequency[i]))
     modes = []
     for index in indices:
@@ -158,6 +155,7 @@ def _prony_modes(label, category, centered, frequencies, spectrum, dt, order=20)
             'category': category,
             'frequency_Hz': mode_frequency[index],
             'damping_ratio': damping[index],
+            'decaying_fit': bool(abs(roots[index]) < 1.0),
             'fft_amplitude_near_mode': spectrum[nearest],
         })
     return modes
@@ -176,15 +174,17 @@ def analyze_simulation(df, out_dir, start_time=ANALYSIS_START,
     time = time[order]
     source = source.iloc[order]
 
-    if len(time) < 3 or time[-1] < end_time:
+    if len(time) < 3 or time[-1] < end_time or time[0] > start_time or start_time >= end_time:
         raise ValueError(
-            f'Simulation data ends at {time[-1] if len(time) else "unknown"} s; '
+            f'Incomplete or invalid time window {start_time}-{end_time} s. '
             f'at least {end_time:g} s is required for this analysis.'
         )
     time_column, signal_columns, categories = _get_signals(df)
     mask = (time >= start_time) & (time <= end_time)
     time = time[mask]
     source = source.iloc[np.flatnonzero(mask)]
+    if len(time) < 4:
+        raise ValueError("Too few samples in analysis window")
     dt = float(np.median(np.diff(time)))
     if dt <= 0 or not np.allclose(np.diff(time), dt, rtol=1e-3, atol=1e-8):
         raise ValueError('Analysis requires uniformly sampled simulation data.')
@@ -194,6 +194,12 @@ def analyze_simulation(df, out_dir, start_time=ANALYSIS_START,
         for label, column in signal_columns.items()
     }
 
+    units = {'load': 'p.u.', 'voltage': 'p.u.', 'line_p': 'MW', 'line_q': 'Mvar'}
+    pd.DataFrame([
+        {'signal': label, 'unit': units[categories[label]], 'min': values.min(),
+         'mean': values.mean(), 'max': values.max(), 'std': values.std(ddof=1)}
+        for label, values in signals.items()
+    ]).to_csv(os.path.join(out_dir, 'signal_stats.csv'), index=False)
     fig, axes = plt.subplots(3, 1, figsize=(12, 10), sharex=True)
     for label, values in signals.items():
         if categories[label] == 'load':
@@ -202,7 +208,7 @@ def analyze_simulation(df, out_dir, start_time=ANALYSIS_START,
             axes[1].plot(time, values, linewidth=0.8, label=label)
         else:
             axes[2].plot(time, values, linewidth=0.7, label=label)
-    axes[0].set_ylabel('Active load (MW)')
+    axes[0].set_ylabel('Active load (p.u.)')
     axes[0].set_title(f'Time series ({start_time:g}-{end_time:g} s)')
     axes[1].set_ylabel('Voltage (p.u.)')
     axes[2].set_ylabel('Branch P/Q (MW / Mvar)')

@@ -1,82 +1,43 @@
-# dynrun.py - 4 PSSe
-
-import numpy as np
+"""IEEE39_RE dynamic simulation and post-processing."""
+from pathlib import Path
 import pandas as pd
-import psse_dynamic as ps_d
-# import identification as idf
-# import b2b_simu as b2b
-# import psse_static as ps_s
-import matplotlib
-matplotlib.use('TkAgg')   # 需要 tkinter
-import matplotlib.pyplot as plt
 from correlation_analysis import analyze_ai_load_correlation
 from prony_flow_analysis import analyze_simulation
-import os
-script_dir = os.path.dirname(os.path.abspath(__file__))
-analysis_dir = os.path.join(script_dir, 'prony_flow_analysis_results')
-out_dir = os.path.join(analysis_dir, 'correlation_results')
-# 设置中文字体
-plt.rcParams['font.sans-serif'] = ['SimHei', 'Microsoft YaHei', 'WenQuanYi Micro Hei']  # 按优先级选用
-plt.rcParams['axes.unicode_minus'] = False  # 解决负号 '-' 显示为方块的问题
-plt.rcParams.update({
-    'font.size': 8,  # 设置字体大小
-    'axes.labelsize': 8,  # 设置坐标轴标签字体大小
-    'font.family': 'Times New Roman',  # 设置字体为 Times New Roman
-    'axes.titlesize': 10,  # 设置标题字体大小
-    'xtick.labelsize': 7,  # 设置x轴刻度标签字体大小
-    'ytick.labelsize': 7,  # 设置y轴刻度标签字体
-    'axes.unicode_minus': False,  # 解决负号显示为方块的问题
-    #'figure.figsize': (10, 6),  # 设置图形大小
-    'lines.linewidth': 1.5,  # 设置线条宽度
-    'figure.subplot.top': 0.9,  # 设置子图上边距
-    'figure.subplot.bottom': 0.15,  # 设置子图下边距
-    'figure.subplot.left': 0.15,  # 设置子图左边距
-    'figure.subplot.right': 0.95,  # 设置子图右边距
-})
 
-def plot_figures(df,k,title='Dynamic Simulation Results', xlabel='Time (s)'):
-    plt.rcParams['font.size'] = 8  # 设置字体大小
-    fig=plt.figure(figsize=(9/2.54, 6/2.54))#
-    plt.plot(df.values[:,0], df.values[:,k])
-    plt.title(title)
-    plt.xlabel(xlabel)
-    plt.ylabel(df.columns[k])
-    plt.show()
+ROOT = Path(__file__).resolve().parent
+OUT = ROOT / "prony_flow_analysis_results"
+BUSES = (4, 20, 21)
 
-if __name__ == '__main__':
 
-    study='IEEE39_RE'
-    #df=ps_d.run_psse_simulation(simulation_type='ambient', type_option=800,study=study,total_time=50)  # 运行 PSSE 动态仿真
-
-    df,d_para=ps_d.run_psse_simulation(simulation_type='ambient', type_option=1000,study=study,total_time=200,
-                                       ld_con_chng_buses=[3],ld_con_chng_indexes=[[40,41,42,44,46]],
-                                       ld_con_chng_values=[[0.00,1.8,0.22,0.08,0.2]], 
-                                       ambient_amp=5.0,dc_bus_ids=(4, 20, 21),
-                                       filter_cutoff_frequency=40.0)  # 保留 Omega3 的 1-30 Hz 成分
-
-    #df=ps_s.run_psse_opf(simulation_type='ambient', type_option=800,study=study)
-
-    #df=ps_d.run_psse_simulation(simulation_type='load_change', type_option=[12,500],study=study,total_time=30)  # 运行 PSSE 动态仿真
-    os.makedirs(analysis_dir, exist_ok=True)
-    df.to_pickle(os.path.join(script_dir, 'data_ma.pkl'))
-    d_para.to_pickle(os.path.join(script_dir, 'para.pkl'))
-    analysis = analyze_simulation(df, analysis_dir)
-    print('50-200 秒负荷/电压/线路潮流频谱分析结果已保存到:', analysis['out_dir'])
-    print('分析采样间隔:', analysis['sample_interval_s'], '秒')
-    # 对三条 AI 数据中心母线做相关性分析，结果和图像存入 correlation_results/
+def analyze(df, out=OUT):
+    analysis = analyze_simulation(df, out)
+    cols = [f"BUS{bus} INJECT PLOAD" for bus in BUSES]
+    rows = []
+    for start in (0, 1, 50):
+        x = df.loc[df.iloc[:, 0].between(start, 200), cols]
+        ratio = x.sum(axis=1).var() / x.var().sum()
+        r = x.corr().values
+        rows.append(dict(start_s=start, end_s=200, n=len(x), std_ratio=ratio**0.5,
+                         variance_ratio=ratio, r4_20=r[0,1], r4_21=r[0,2], r20_21=r[1,2]))
+    pd.DataFrame(rows).to_csv(Path(out) / "window_comparison.csv", index=False)
+    window = df.loc[df.iloc[:, 0].between(50, 200)]
     res = analyze_ai_load_correlation(
-        df, buses=[4, 20, 21], out_dir = out_dir, fs=None)
-    print('相关性分析结果已保存到:', res['out_dir'])
-    print('使用的有功列:', res['load_cols'])
-    print('聚合方差放大倍数 sigma_agg/sigma_ind =', res['agg_ratio'])
+        window, buses=BUSES, out_dir=Path(out) / "correlation_results")
+    print("Window 50-200 s, samples:", analysis["sample_count"])
+    print("Injected active loads (p.u.):", res["load_cols"])
+    print("Std. dev. ratio:", res["agg_ratio"], "Variance ratio:", res["variance_ratio"])
+    print("Output:", out)
+    return res
 
-    #a=b2b.obj_fun(df,para=[0.02,1.8,0.22,0.08,0.1])
 
-    #ps_s.run_psse_power_flow(study=study)  # 运行 PSSE 静态潮流计算
-    a=1
+if __name__ == "__main__":
+    import psse_dynamic as ps_d
 
-    # df=pd.read_pickle('data.pkl')  # 从文件中读取数据
-
-    # plot_figures(df=df,k=7)  # 绘制图形
-
-    #df.to_excel('%s_dynamic_results.xlsx'%study,sheet_name='Sheet1',float_format='%.3f')# 导出结果到Excel    
+    df, d_para = ps_d.run_psse_simulation(
+        simulation_type="ambient", study="IEEE39_RE", total_time=200,
+        ld_con_chng_buses=[3], ld_con_chng_indexes=[[40, 41, 42, 44, 46]],
+        ld_con_chng_values=[[0.00, 1.8, 0.22, 0.08, 0.2]],
+        dc_bus_ids=BUSES, filter_cutoff_frequency=40.0)
+    df.to_pickle(ROOT / "data_ma.pkl")
+    d_para.to_pickle(ROOT / "para.pkl")
+    analyze(df)
