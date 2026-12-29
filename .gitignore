@@ -38,3 +38,6 @@ local/
 !/reference/hybrid/signals.npz
 !/reference/hybrid/overview.png
 !/reference/hybrid/retrip.png
+!/reference/drive/*.csv
+!/reference/drive/signals.npz
+!/reference/drive/response.png

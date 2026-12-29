@@ -2,6 +2,8 @@
 
 本项目研究三个数据中心的任务同步如何影响聚合功率，以及电压和线路潮流怎样响应。基于 26.6.21 工程整理。后续修改维护在本仓库的 `main` 分支。
 
+**[自定义冷却变频器 XVFDBL](drive/README.md)** 在方案 C 的三站 ID 4 上加入直流储能、转矩控制和转动惯量。含 [33 组仿真](reference/drive/grid.csv)、[对比图](reference/drive/response.png)和 [Fortran 源码](drive/xvfd.f90)。从 `drive/run_cases.py` 进入，原模型保留作对照。
+
 **[方案 C 混合模型及 A、B、C 低电压对比](hybrid/README.md)** 在三站保留独立的站内 WECC 支路，比较 UPS 退出、工频电动机失速和再加速。查看[电动机转速与无功](reference/hybrid/overview.png)、[提前重连与过压退出](reference/hybrid/retrip.png)及[工况表](reference/hybrid/grid.csv)。入口为 `hybrid/run.py`。
 
 **[90% UPS 与 10% 冷却 VFD 分支模型及低电压试验](split/README.md)** 每站两条独立 PERC1 支路。比较单点故障下的集中退出、UPS 错峰与快速恢复，附 [结果图](reference/split/response.png)、[逐支路记录](reference/split/events.csv)和可离线复算的十机通道。入口为 `split/run.py`。

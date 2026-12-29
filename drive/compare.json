@@ -1,0 +1,9 @@
+[
+ {"tag":"idle","amp":0,"end":8,"drive":{}},
+ {"tag":"M0","bus":20,"amp":2300,"ms":250},
+ {"tag":"M1","bus":20,"amp":2300,"ms":250,"drive":{}},
+ {"tag":"S0","ms":80},
+ {"tag":"S1","ms":80,"drive":{}},
+ {"tag":"L0","ms":460},
+ {"tag":"L1","ms":460,"drive":{}}
+]

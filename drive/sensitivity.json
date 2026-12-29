@@ -1,0 +1,13 @@
+[
+ {"tag":"Mconst","bus":20,"amp":2300,"ms":250,"drive":{"alpha":0},"end":7},
+ {"tag":"Mcap","bus":20,"amp":2300,"ms":250,"drive":{"Tdc":0.02},"end":7},
+ {"tag":"Mlight","bus":20,"amp":2300,"ms":250,"drive":{"H":0.1},"end":7},
+ {"tag":"Sconst","ms":80,"drive":{"alpha":0},"end":7},
+ {"tag":"Scap","ms":80,"drive":{"Tdc":0.02},"end":7},
+ {"tag":"Slight","ms":80,"drive":{"H":0.1},"end":7},
+ {"tag":"Sride","ms":80,"drive":{"delay":0.5},"end":7},
+ {"tag":"Sride0","ms":80,"end":7,"drive":{"delay":0.5,"alpha":0}},
+ {"tag":"Mnospeed","bus":20,"amp":2300,"ms":250,"drive":{"Kw":0},"end":7},
+ {"tag":"Snospeed","ms":80,"drive":{"Kw":0},"end":7},
+ {"tag":"Lride","ms":460,"drive":{"delay":0.5},"end":7}
+]

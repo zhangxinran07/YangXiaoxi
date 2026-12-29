@@ -31,8 +31,14 @@ class Sites:
         for lid,fraction in self.loads.items():
             call(p.load_chng_6,b,lid,[],[float(mw*fraction),0.,0.,0.,0.,0.,_f,_f])
 
+    def dyr(self):
+        return records(self.plan,self.policy,self.torque)
+
+    def extra(self,b,lid,loc):
+        return False
+
     def attach(self,meta):
-        Path('sites.dyr').write_text(records(self.plan,self.policy,self.torque),encoding='ascii')
+        Path('sites.dyr').write_text(self.dyr(),encoding='ascii')
         call(p.dyre_add,[_i]*4,'sites.dyr','','')
         meta['indices'] = {}
         for b in BUSES:
@@ -46,6 +52,8 @@ class Sites:
                 loc = {k:call(p.lmodind,b,lid,'CHARAC',k) for k in ('CON','STATE','VAR')}
                 assert bg != loc['CON']
                 meta['indices'][key] = loc
+                if self.extra(b,lid,loc):
+                    continue
                 if lid == '5':
                     expected = motor(self.plan,self.torque)
                     offs = [18,19,20,21,22,45,46,65,66,85,86]
@@ -64,10 +72,11 @@ class Sites:
                     assert np.isclose(val,expected[off]),(key,off,val,expected[off])
 
 
-def run(tag,plan,amp=30000,bus=16,ms=80,dt=.002,end=32,policy='split',torque='mixed'):
+def run(tag,plan,amp=30000,bus=16,ms=80,dt=.002,end=32,policy='split',torque='mixed',
+        sites=None,output=RAW):
     print(time.ctime(),'BEGIN',tag,flush=True)
     assert tag.isascii() and tag.replace('_','').isalnum()
-    dest = RAW/tag
+    dest = output/tag
     dest.mkdir(exist_ok=True,parents=True)
     os.chdir(dest)
     for filename in ('trace.npz','data.out'):
@@ -75,7 +84,7 @@ def run(tag,plan,amp=30000,bus=16,ms=80,dt=.002,end=32,policy='split',torque='mi
     for name,src in [('base.sav','ieee39_RE.sav'),('base.dyr','IEEE39_RE.dyr'),
                      ('loads.dyr','ieee39_RE_ieee39_RE_motorD_Stall_enabled.dyr')]:
         shutil.copyfile(ROOT/'Cases'/'IEEE39'/src,name)
-    meta = setup(1.,dt,filter_time=.008,station=Sites(plan,policy,torque))
+    meta = setup(1.,dt,filter_time=.008,station=sites or Sites(plan,policy,torque))
     meta.update(tag=tag,plan=plan,policy=policy,torque=torque,amp=amp,fault_bus=bus,ms=ms,end=end)
     Path('meta.json').write_text(json.dumps(meta,indent=1))
     call(p.run,0,2.,0,1,0)

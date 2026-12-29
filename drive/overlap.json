@@ -1,0 +1,8 @@
+[
+ {"tag":"Lthrough","ms":460,"drive":{"delay":1},"dt":0.002,"end":32},
+ {"tag":"Lopen","ms":460,"drive":{"delay":1,"Kw":0},"dt":0.002,"end":7},
+ {"tag":"Lfixed","ms":460,"drive":{"delay":1,"alpha":0},"dt":0.002,"end":7},
+ {"tag":"Lthrough_1ms","ms":460,"drive":{"delay":1},"dt":0.001,"end":7},
+ {"tag":"Lopen_1ms","ms":460,"drive":{"delay":1,"Kw":0},"dt":0.001,"end":7},
+ {"tag":"Lfixed_1ms","ms":460,"drive":{"delay":1,"alpha":0},"dt":0.001,"end":7}
+]

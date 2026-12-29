@@ -6,3 +6,5 @@
 *.csv text eol=lf
 *.json text eol=lf
 *.png binary
+drive/*.cmd text eol=crlf
+drive/*.f90 text eol=lf

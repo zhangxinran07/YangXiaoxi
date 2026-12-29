@@ -65,10 +65,14 @@ def electronic(policy,b,lid):
     return v
 
 
-def records(plan,policy,torque):
+def records(plan,policy,torque,drive=None):
     lines = []
     for b in BUSES:
         for lid in shares(plan):
+            if lid == '4' and drive is not None:
+                lines.append(f"{b} 'USRLOD' '4' 'XVFDBL' 12 1 0 15 5 3 0")
+                lines.append(' '.join(f'{x:.9g}' for x in drive)+' /')
+                continue
             if lid == '5':
                 v = motor(plan,torque)
                 header = "'CMLDBLU2' 12 1 2 133 27 146 48"

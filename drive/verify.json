@@ -1,0 +1,11 @@
+[
+ {"tag":"M0_1ms","bus":20,"amp":2300,"ms":250,"dt":0.001,"end":6},
+ {"tag":"M0_05ms","bus":20,"amp":2300,"ms":250,"dt":0.0005,"end":6},
+ {"tag":"M1_1ms","bus":20,"amp":2300,"ms":250,"drive":{},"dt":0.001,"end":6},
+ {"tag":"M1_05ms","bus":20,"amp":2300,"ms":250,"drive":{},"dt":0.0005,"end":6},
+ {"tag":"S1_1ms","ms":80,"drive":{},"dt":0.001,"end":6},
+ {"tag":"S1_05ms","ms":80,"drive":{},"dt":0.0005,"end":6},
+ {"tag":"L1_1ms","ms":460,"drive":{},"dt":0.001,"end":6},
+ {"tag":"L1_05ms","ms":460,"drive":{},"dt":0.0005,"end":6},
+ {"tag":"Lride_1ms","ms":460,"drive":{"delay":0.5},"end":6,"dt":0.001}
+]
