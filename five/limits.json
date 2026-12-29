@@ -1,0 +1,6 @@
+[
+ {"kind":"wecc","dt":0.002,"amp":0,"end":5,"tag":"limitwecc2000"},
+ {"kind":"five","dt":0.001,"amp":0,"end":5,"tag":"limitfive1000"},
+ {"kind":"five","dt":0.0015,"amp":0,"end":5,"tag":"limitfive1500"},
+ {"kind":"five","dt":0.002,"amp":0,"end":5,"tag":"limitfive2000"}
+]

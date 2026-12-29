@@ -1,0 +1,6 @@
+[
+ {"tag":"full80_five","ms":80,"kind":"five","dt":0.001,"end":32},
+ {"tag":"full80_wecc","ms":80,"kind":"wecc","dt":0.001,"end":32},
+ {"tag":"full460_five","ms":460,"kind":"five","dt":0.001,"end":32},
+ {"tag":"full460_wecc","ms":460,"kind":"wecc","dt":0.001,"end":32}
+]

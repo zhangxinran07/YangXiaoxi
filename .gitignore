@@ -41,3 +41,6 @@ local/
 !/reference/drive/*.csv
 !/reference/drive/signals.npz
 !/reference/drive/response.png
+!/reference/five/*.csv
+!/reference/five/traces.npz
+!/reference/five/response.png

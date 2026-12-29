@@ -1,0 +1,17 @@
+[
+ {"tag":"idle_wecc","kind":"wecc","dt":0.001,"amp":0,"end":8},
+ {"tag":"idle_six","kind":"six","dt":0.001,"amp":0,"end":8},
+ {"tag":"idle_five","kind":"five","dt":0.001,"amp":0,"end":8},
+ {"tag":"M_wecc","kind":"wecc","dt":0.001,"amp":2300,"bus":20,"ms":250,"end":7},
+ {"tag":"M_six","kind":"six","dt":0.001,"amp":2300,"bus":20,"ms":250,"end":7},
+ {"tag":"M_five","kind":"five","dt":0.001,"amp":2300,"bus":20,"ms":250,"end":7},
+ {"tag":"S_wecc","kind":"wecc","dt":0.001,"ms":80,"end":7},
+ {"tag":"S_six","kind":"six","dt":0.001,"ms":80,"end":7},
+ {"tag":"S_five","kind":"five","dt":0.001,"ms":80,"end":7},
+ {"tag":"L_wecc","kind":"wecc","dt":0.001,"ms":460,"end":7},
+ {"tag":"L_six","kind":"six","dt":0.001,"ms":460,"end":7},
+ {"tag":"L_five","kind":"five","dt":0.001,"ms":460,"end":7},
+ {"tag":"trip_wecc","kind":"wecc","dt":0.001,"ms":530,"end":7},
+ {"tag":"trip_six","kind":"six","dt":0.001,"ms":530,"end":7},
+ {"tag":"trip_five","kind":"five","dt":0.001,"ms":530,"end":7}
+]

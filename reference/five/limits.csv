@@ -1,0 +1,5 @@
+case,base_Hz,dt_ms,finite,first_bad_s
+limitwecc2000,50,2,True,
+limitfive1000,50,1,True,
+limitfive1500,50,1.5,True,
+limitfive2000,50,2,False,0.55599993

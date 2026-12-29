@@ -34,6 +34,10 @@ def set_p(bus, mw):
 
 def setup(scale, dt, scheme='margin', filter_time=None, station=None):
     call(p.case, 'base.sav')
+    requested = getattr(station,'base_hz',None)
+    if requested is not None:
+        call(p.base_frequency,float(requested))
+        assert call(p.base_frequency)==requested
     mw = MEAN * scale
     for bus in BUSES:
         if p.loddt2(bus, '2', 'MVA', 'ACT')[0] == 0:
@@ -88,6 +92,9 @@ def setup(scale, dt, scheme='margin', filter_time=None, station=None):
     if station is not None:
         station.attach(meta)
     call(p.strt_2, [0,1], str(Path.cwd()/'data.out'))
+    if requested is not None:
+        meta['base_hz'] = call(p.base_frequency)
+        assert meta['base_hz']==requested
     return meta
 
 

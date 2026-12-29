@@ -1,0 +1,13 @@
+[
+ {"tag":"Sfine_wecc","kind":"wecc","dt":0.0005,"ms":80,"end":6,"angles":true},
+ {"tag":"Sfine_six","kind":"six","dt":0.0005,"ms":80,"end":6,"angles":true},
+ {"tag":"Sfine_five","kind":"five","dt":0.0005,"ms":80,"end":6,"angles":true},
+ {"tag":"Lfine_wecc","kind":"wecc","dt":0.0005,"ms":460,"end":6,"angles":true},
+ {"tag":"Lfine_six","kind":"six","dt":0.0005,"ms":460,"end":6,"angles":true},
+ {"tag":"Lfine_five","kind":"five","dt":0.0005,"ms":460,"end":6,"angles":true},
+ {"tag":"tripfine_wecc","kind":"wecc","dt":0.0005,"ms":530,"end":6,"angles":true},
+ {"tag":"tripfine_six","kind":"six","dt":0.0005,"ms":530,"end":6,"angles":true},
+ {"tag":"tripfine_five","kind":"five","dt":0.0005,"ms":530,"end":6,"angles":true},
+ {"tag":"unprotected_wecc","kind":"wecc","ms":530,"dt":0.001,"end":7,"no_uv":true},
+ {"tag":"unprotectedfine_wecc","kind":"wecc","ms":530,"dt":0.0005,"end":6,"no_uv":true}
+]

@@ -73,7 +73,7 @@ class Sites:
 
 
 def run(tag,plan,amp=30000,bus=16,ms=80,dt=.002,end=32,policy='split',torque='mixed',
-        sites=None,output=RAW):
+        sites=None,output=RAW,measure=False):
     print(time.ctime(),'BEGIN',tag,flush=True)
     assert tag.isascii() and tag.replace('_','').isalnum()
     dest = output/tag
@@ -84,15 +84,22 @@ def run(tag,plan,amp=30000,bus=16,ms=80,dt=.002,end=32,policy='split',torque='mi
     for name,src in [('base.sav','ieee39_RE.sav'),('base.dyr','IEEE39_RE.dyr'),
                      ('loads.dyr','ieee39_RE_ieee39_RE_motorD_Stall_enabled.dyr')]:
         shutil.copyfile(ROOT/'Cases'/'IEEE39'/src,name)
+    start = time.perf_counter()
     meta = setup(1.,dt,filter_time=.008,station=sites or Sites(plan,policy,torque))
     meta.update(tag=tag,plan=plan,policy=policy,torque=torque,amp=amp,fault_bus=bus,ms=ms,end=end)
-    Path('meta.json').write_text(json.dumps(meta,indent=1))
+    if not measure:
+        Path('meta.json').write_text(json.dumps(meta,indent=1))
+    ready = time.perf_counter()
+    cpu = time.process_time()
     call(p.run,0,2.,0,1,0)
     if amp:
         call(p.dist_bus_fault,bus,1,0.,[0.,-float(amp)])
         call(p.run,0,2.+ms/1000,0,1,0)
         call(p.dist_clear_fault,1)
     call(p.run,0,float(end),0,1,0)
+    if measure:
+        meta.update(setup_s=ready-start,run_s=time.perf_counter()-ready,cpu_s=time.process_time()-cpu)
+        Path('meta.json').write_text(json.dumps(meta,indent=1))
     f = dyntools.CHNF(str(dest/'data.out'))
     _,labels,data = f.get_data()
     raw = {('t' if i=='time' else label):np.array(data[i]) for i,label in labels.items()}
