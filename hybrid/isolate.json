@@ -1,0 +1,11 @@
+[
+ {"tag":"C460_online","plan":"C","ms":460,"policy":"online","torque":"mixed","dt":0.002},
+ {"tag":"C460_online_static","plan":"C","ms":460,"policy":"online","torque":"static","dt":0.002},
+ {"tag":"C460_early_high","plan":"C","ms":460,"policy":"early_high","torque":"mixed","dt":0.002},
+ {"tag":"C460_early_high_static","plan":"C","ms":460,"policy":"early_high","torque":"static","dt":0.002},
+ {"tag":"fineC460_early_high","plan":"C","ms":460,"policy":"early_high","torque":"mixed","dt":0.001},
+ {"tag":"fineC460_online","plan":"C","ms":460,"policy":"online","torque":"mixed","dt":0.001},
+ {"tag":"fineC460_online_static","plan":"C","ms":460,"policy":"online","torque":"static","dt":0.001},
+ {"tag":"fineC460_split_static","plan":"C","ms":460,"policy":"split","torque":"static","dt":0.001},
+ {"tag":"fineC460_split_square","plan":"C","ms":460,"policy":"split","torque":"square","dt":0.001}
+]

@@ -2,6 +2,8 @@
 
 本项目研究三个数据中心的任务同步如何影响聚合功率，以及电压和线路潮流怎样响应。基于 26.6.21 工程整理。后续修改维护在本仓库的 `main` 分支。
 
+**[方案 C 混合模型及 A、B、C 低电压对比](hybrid/README.md)** 在三站保留独立的站内 WECC 支路，比较 UPS 退出、工频电动机失速和再加速。查看[电动机转速与无功](reference/hybrid/overview.png)、[提前重连与过压退出](reference/hybrid/retrip.png)及[工况表](reference/hybrid/grid.csv)。入口为 `hybrid/run.py`。
+
 **[90% UPS 与 10% 冷却 VFD 分支模型及低电压试验](split/README.md)** 每站两条独立 PERC1 支路。比较单点故障下的集中退出、UPS 错峰与快速恢复，附 [结果图](reference/split/response.png)、[逐支路记录](reference/split/events.csv)和可离线复算的十机通道。入口为 `split/run.py`。
 
 **[三站独立 PERC1 模型与对照试验](perc1/README.md)** 已在 PSS/E 35.5 跑通。保留 WECC 背景负荷，BUS4、20、21 各加一个独立站端模型。1.02 Hz 受迫放大仍在，明显差异出现在电压暂降后的取电中止与恢复。入口为 `perc1/run.py`，原入口保留作对照。

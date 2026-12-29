@@ -1,0 +1,9 @@
+[
+ {"tag":"qC","plan":"C","amp":0,"end":6},
+ {"tag":"p80","plan":"C","end":6},
+ {"tag":"p120","plan":"C","ms":120,"end":6},
+ {"tag":"p160","plan":"C","ms":160,"end":6},
+ {"tag":"p200","plan":"C","ms":200,"end":6},
+ {"tag":"p240","plan":"C","ms":240,"end":6},
+ {"tag":"p280","plan":"C","ms":280,"end":6}
+]

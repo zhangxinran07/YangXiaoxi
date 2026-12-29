@@ -1,0 +1,19 @@
+[
+ {"tag":"C460_ride","plan":"C","ms":460,"policy":"ride","torque":"mixed"},
+ {"tag":"C460_ride_static","plan":"C","ms":460,"policy":"ride","torque":"static"},
+ {"tag":"C460_early_static","plan":"C","ms":460,"policy":"early","torque":"static"},
+ {"tag":"C80_ride","plan":"C","ms":80,"policy":"ride","torque":"mixed"},
+ {"tag":"C80_ride_static","plan":"C","ms":80,"policy":"ride","torque":"static"},
+ {"tag":"C80_early_static","plan":"C","ms":80,"policy":"early","torque":"static"},
+ {"tag":"fineA80","plan":"A","ms":80,"dt":0.001},
+ {"tag":"fineA460","plan":"A","ms":460,"dt":0.001},
+ {"tag":"fineB80","plan":"B","ms":80,"dt":0.001},
+ {"tag":"fineB460","plan":"B","ms":460,"dt":0.001},
+ {"tag":"fineC80","plan":"C","ms":80,"dt":0.001},
+ {"tag":"fineC460","plan":"C","ms":460,"dt":0.001},
+ {"tag":"fineC460_early","plan":"C","ms":460,"dt":0.001,"policy":"early"},
+ {"tag":"fineC460_ride","plan":"C","ms":460,"dt":0.001,"policy":"ride"},
+ {"tag":"fineC460_fast","plan":"C","ms":460,"dt":0.001,"policy":"fast"},
+ {"tag":"halfB460","plan":"B","ms":460,"dt":0.0005,"end":6},
+ {"tag":"halfC460","plan":"C","ms":460,"dt":0.0005,"end":6}
+]

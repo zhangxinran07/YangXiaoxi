@@ -1,0 +1,20 @@
+[
+ {"tag":"A80","plan":"A","ms":80},
+ {"tag":"B80","plan":"B","ms":80},
+ {"tag":"C80","plan":"C","ms":80},
+ {"tag":"A160","plan":"A","ms":160},
+ {"tag":"B160","plan":"B","ms":160},
+ {"tag":"C160","plan":"C","ms":160},
+ {"tag":"p16_320","plan":"C","bus":16,"ms":320,"end":6},
+ {"tag":"p16_360","plan":"C","bus":16,"ms":360,"end":6},
+ {"tag":"p16_400","plan":"C","bus":16,"ms":400,"end":6},
+ {"tag":"p21_200","plan":"C","bus":21,"ms":200,"end":6},
+ {"tag":"p21_260","plan":"C","bus":21,"ms":260,"end":6},
+ {"tag":"p21_320","plan":"C","bus":21,"ms":320,"end":6},
+ {"tag":"p20_200","plan":"C","bus":20,"ms":200,"end":6},
+ {"tag":"p20_260","plan":"C","bus":20,"ms":260,"end":6},
+ {"tag":"p20_320","plan":"C","bus":20,"ms":320,"end":6},
+ {"tag":"p4_200","plan":"C","bus":4,"ms":200,"end":6},
+ {"tag":"p4_260","plan":"C","bus":4,"ms":260,"end":6},
+ {"tag":"p4_320","plan":"C","bus":4,"ms":320,"end":6}
+]

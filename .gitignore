@@ -34,3 +34,7 @@ local/
 !/reference/split/*.csv
 !/reference/split/grid.npz
 !/reference/split/response.png
+!/reference/hybrid/*.csv
+!/reference/hybrid/signals.npz
+!/reference/hybrid/overview.png
+!/reference/hybrid/retrip.png
