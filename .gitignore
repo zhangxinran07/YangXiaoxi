@@ -44,3 +44,4 @@ local/
 !/reference/five/*.csv
 !/reference/five/traces.npz
 !/reference/five/response.png
+!/reference/five/single_meter.npz

@@ -18,7 +18,7 @@ def layout(kind):
     s = {'2':.60,'4':.20}
     if kind=='wecc':
         return dict(s,**{'5':.20})
-    if kind not in ('five','six'):
+    if kind not in ('five','six','single'):
         raise ValueError(kind)
     s.update({'5':.075,'6':.075,'7':.05})
     if kind=='six':
@@ -47,23 +47,31 @@ def cim(lid,kind):
     m = motor('C')
     k = 38+20*'ABC'.index(IDS[lid])
     lf,ra,ls,lp,lpp,tp,tpp,h,n = m[k:k+9]
-    if kind=='five' and lid=='6':
+    if kind in ('five','single') and lid=='6':
         assert m[58:65]==m[78:85] and m[66]==m[86]
         h = (m[19]*m[65]/m[58]+m[20]*m[85]/m[78])/(m[19]/m[58]+m[20]/m[78])
+    if kind=='single':
+        lpp=tpp=0.  # Keep X', T', LF, torque law and aggregate H, remove cage 2.
     eq = circuit(ra,ls,lp,lpp,tp,tpp,(lpp or lp)/2)
     assert n in (0,2)
     return eq+[0.,0.,0.,0.,0.,1/lf,h,0.,0.,0.,n/2,0.,0.,2.,1-n/2,0.]
 
 
+def meter_buses(kind):
+    return {b:100+b for b in BUSES} if kind=='single' else {}
+
+
 def records(kind,changes):
+    terminals = meter_buses(kind)
     m = motor('C')
     assert m[26]==1 and m[31]==0
     rows = []
-    for b in BUSES:
+    for source in BUSES:
+        b = terminals[source] if terminals else source
         for lid in layout(kind):
             if lid=='2':
                 header = f"{b} 'USRLOD' '2' 'PERCBL' 12 1 2 175 33 250 0\n0 0"
-                data = electronic('split',b,lid)
+                data = electronic('split',source,lid)
                 # Preserve relative pickup thresholds of the 60 Hz bridge sample.
                 for off in (120,122,125,127):
                     data[off] *= BASE_HZ/60.

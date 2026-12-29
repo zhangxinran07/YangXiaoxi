@@ -19,7 +19,8 @@ class Sites:
         self.loads = shares(plan)
 
     def add_probes(self):
-        for b in BUSES:
+        for source in BUSES:
+            b = getattr(self,'terminals',{}).get(source,source)
             for lid in self.loads:
                 if lid == '2':
                     continue
@@ -104,8 +105,10 @@ def run(tag,plan,amp=30000,bus=16,ms=80,dt=.002,end=32,policy='split',torque='mi
     _,labels,data = f.get_data()
     raw = {('t' if i=='time' else label):np.array(data[i]) for i,label in labels.items()}
     np.savez('trace.npz',**raw)
-    print(time.ctime(),'DONE',tag,'Vmin',min(raw[f'V{b}'].min() for b in BUSES),
-          'WA21',min(raw.get('WA21',[0.])),raw.get('WA21',[0.])[-1],flush=True)
+    meters = getattr(sites,'terminals',{})
+    wa = raw.get(f"WA{meters.get(21,21)}",[0.])
+    print(time.ctime(),'DONE',tag,'Vmin',min(raw[f'V{meters.get(b,b)}'].min() for b in BUSES),
+          'WA',min(wa),wa[-1],flush=True)
     os.chdir(ROOT)
 
 

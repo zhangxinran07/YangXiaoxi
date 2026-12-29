@@ -39,7 +39,11 @@ def setup(scale, dt, scheme='margin', filter_time=None, station=None):
         call(p.base_frequency,float(requested))
         assert call(p.base_frequency)==requested
     mw = MEAN * scale
-    for bus in BUSES:
+    terminals = getattr(station, 'terminals', {})
+    for source, terminal in terminals.items():
+        call(p.splt,source,terminal,f'DC{source}',_f)
+    for source in BUSES:
+        bus = terminals.get(source,source)
         if p.loddt2(bus, '2', 'MVA', 'ACT')[0] == 0:
             raise ValueError('ID 2 in use')
         call(p.load_data_6, bus, '2', [1,_i,_i,_i,1,_i,_i], [0.]*8)
@@ -62,7 +66,7 @@ def setup(scale, dt, scheme='margin', filter_time=None, station=None):
     # Install pure active power after conversion, before the load flow.
     install = getattr(station, 'set_power', set_p)
     for b, val in zip(BUSES, mw):
-        install(b, val)
+        install(terminals.get(b,b), val)
     call(p.fdns, [1,0,1,1,1,0,99,0])
     call(p.solved)
     fields = ['PGEN','QGEN','PMAX','QMAX','QMIN','MBASE']
@@ -83,7 +87,8 @@ def setup(scale, dt, scheme='margin', filter_time=None, station=None):
     for b in range(30,40):
         call(p.machine_array_channel, [-1,7,b], '1', f'SPD{b}')
         call(p.machine_array_channel, [-1,1,b], '1', f'ANG{b}')
-    for b in BUSES:
+    for source in BUSES:
+        b = terminals.get(source,source)
         call(p.load_array_channel, [-1,1,b], '2', f'P{b}')
         call(p.load_array_channel, [-1,2,b], '2', f'Q{b}')
         call(p.voltage_channel, [-1,-1,-1,b], f'V{b}')

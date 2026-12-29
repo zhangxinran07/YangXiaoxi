@@ -22,6 +22,28 @@ class FiveTests(TestCase):
             self.assertEqual(s.count("'CIM6BL'"),dict(wecc=0,five=6,six=9)[kind])
             self.assertEqual(s.count("'IEELBL'"),0 if kind=='wecc' else 3)
 
+    @mock.patch('station.template',side_effect=lambda:[0.]*175)
+    def test_single_meter(self,_):
+        from meter import evaluate
+        terminals = {b:b+100 for b in BUSES}
+        body = records('single',{})
+        self.assertNotIn('CMLDBLU2',body)
+        for bus in terminals.values():
+            self.assertEqual(sum(line.startswith(f"{bus} '") for line in body.splitlines()),5)
+        for lid in ('5','6'):
+            params = cim(lid,'single')
+            self.assertEqual(params[5:7],[0.,0.])
+            np.testing.assert_allclose(params[12:],cim(lid,'five')[12:])
+            _,xa,xm,r1,x1=params[:5]
+            self.assertAlmostEqual(xa+1/(1/x1+1/xm),.12 if lid=='5' else .19)
+            self.assertAlmostEqual((xm+x1)/(2*math.pi*50*r1),.08 if lid=='5' else .20)
+        with np.load(OUT/'single_meter.npz') as traces:
+            df=evaluate(traces)
+        ref=pd.read_csv(OUT/'single_meter.csv')
+        pd.testing.assert_frame_equal(df,ref,check_dtype=False,atol=1e-7)
+        self.assertTrue((df.linear_dynamic_rmse_MW < .005).all())
+        self.assertTrue((df.fitted_rmse_MW > df.motor_std).all())
+
     def test_conversion(self):
         m=motor('C')
         self.assertEqual(BASE_HZ,50)

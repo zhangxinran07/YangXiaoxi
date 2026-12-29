@@ -6,7 +6,7 @@ import sys
 
 import numpy as np
 
-from design import BASE_HZ, ROOT, RAW, BUSES, IDS, layout, records
+from design import BASE_HZ, ROOT, RAW, BUSES, IDS, layout, records, meter_buses
 from run_cases import DriveSites, sim
 
 call,p = sim.call,sim.p
@@ -19,6 +19,7 @@ class Five(DriveSites):
         super().__init__(changes)
         self.kind,self.changes,self.lean = kind,changes,lean
         self.loads = layout(kind)
+        self.terminals = meter_buses(kind)
         self.no_uv,self.angles = no_uv,angles
         assert not no_uv or kind=="wecc"
 
@@ -29,11 +30,17 @@ class Five(DriveSites):
         Path('sites.dyr').write_text(self.dyr(),encoding='ascii')
         call(p.dyre_add,[sim._i]*4,'sites.dyr','','')
         meta.update(kind=self.kind,changes=self.changes,lean=self.lean,indices={})
-        if self.angles:
+        meta['terminals']=self.terminals
+        if self.angles and not self.terminals:
             call(p.voltage_and_angle_channel,[-1,-1,-1,21],['VM21','TH21'])
         meta['no_uv']=self.no_uv
-        for b in BUSES:
-            bg = call(p.lmodind,b,'1','CHARAC','CON')
+        for source in BUSES:
+            b = self.terminals.get(source,source)
+            bg = call(p.lmodind,source,'1','CHARAC','CON')
+            if self.terminals:
+                assert p.loddt2(b,'1','MVA','ACT')[0]!=0
+                call(p.voltage_and_angle_channel,[-1,-1,-1,b],[f'VM{b}',f'TH{b}'])
+                call(p.voltage_channel,[-1,-1,-1,source],f'GRID{b}')
             for lid in self.loads:
                 label = f'{b}_{lid}'
                 loc = {k:call(p.lmodind,b,lid,'CHARAC',k) for k in
@@ -43,6 +50,9 @@ class Five(DriveSites):
                 if lid=='2':
                     for off,hz in [(120,62.),(122,61.5),(125,58.),(127,58.5)]:
                         assert abs(call(p.dsrval,'CON',loc['CON']+off)-hz*BASE_HZ/60.)<1e-5
+                if self.kind=='single' and lid in IDS:
+                    for offset in (5,6):
+                        assert call(p.dsrval,'CON',loc['CON']+offset)==0.
                 if self.lean:
                     continue
                 if lid!='2':
