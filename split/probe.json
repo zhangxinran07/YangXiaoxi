@@ -1,0 +1,10 @@
+[
+ {"tag":"quiet","faults":[]},
+ {"tag":"local35","faults":[[20,3500]]},
+ {"tag":"local65","faults":[[20,6500]]},
+ {"tag":"central12","faults":[[16,12000]]},
+ {"tag":"central30","faults":[[16,30000]]},
+ {"tag":"central60","faults":[[16,60000]]},
+ {"tag":"area15","faults":[[15,45000]]},
+ {"tag":"triple","faults":[[4,4000],[20,4000],[21,4000]]}
+]

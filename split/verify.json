@@ -1,0 +1,13 @@
+[
+ {"tag":"fine_split","strategy":"split","faults":[[16,30000]],"dt":0.001},
+ {"tag":"fine_ups","strategy":"ups","faults":[[16,30000]],"dt":0.001},
+ {"tag":"fine_stay","strategy":"stay","faults":[[16,30000]],"dt":0.001},
+ {"tag":"fine_fast","strategy":"fast","faults":[[16,30000]],"dt":0.001},
+ {"tag":"fine_fast_stagger","strategy":"fast_stagger","faults":[[16,30000]],"dt":0.001},
+ {"tag":"fine_stagger","strategy":"stagger","faults":[[16,30000]],"dt":0.001},
+ {"tag":"half_split","faults":[[16,30000]],"dt":0.0005},
+ {"tag":"half_fast","faults":[[16,30000]],"strategy":"fast","dt":0.0005},
+ {"tag":"fine_three","faults":[[4,4000],[20,4000],[21,4000]],"dt":0.001},
+ {"tag":"area_wide","strategy":"wide","faults":[[16,30000]]},
+ {"tag":"area_wide_fast","strategy":"wide_fast","faults":[[16,30000]]}
+]

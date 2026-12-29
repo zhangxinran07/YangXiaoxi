@@ -31,3 +31,6 @@ local/
 !/reference/perc1/*.csv
 !/reference/perc1/comparison.png
 !/reference/perc1/simulated.npz
+!/reference/split/*.csv
+!/reference/split/grid.npz
+!/reference/split/response.png

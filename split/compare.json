@@ -1,0 +1,19 @@
+[
+ {"tag":"area_ups","strategy":"ups","faults":[[16,30000]]},
+ {"tag":"area_stay","strategy":"stay","faults":[[16,30000]]},
+ {"tag":"area_hold","strategy":"hold","faults":[[16,30000]]},
+ {"tag":"area_stagger","strategy":"stagger","faults":[[16,30000]]},
+ {"tag":"area_fast","strategy":"fast","faults":[[16,30000]]},
+ {"tag":"area_fast_stagger","strategy":"fast_stagger","faults":[[16,30000]]},
+ {"tag":"area_slow","strategy":"slow","faults":[[16,30000]]},
+ {"tag":"three_ups","strategy":"ups","faults":[[4,4000],[20,4000],[21,4000]]},
+ {"tag":"three_stay","strategy":"stay","faults":[[4,4000],[20,4000],[21,4000]]},
+ {"tag":"three_fast","strategy":"fast","faults":[[4,4000],[20,4000],[21,4000]]},
+ {"tag":"local35_ups","strategy":"ups","faults":[[20,3500]]},
+ {"tag":"local65_ups","strategy":"ups","faults":[[20,6500]]},
+ {"tag":"width20","faults":[[16,30000]],"duration":0.02},
+ {"tag":"width40","faults":[[16,30000]],"duration":0.04},
+ {"tag":"width60","faults":[[16,30000]],"duration":0.06},
+ {"tag":"width100","faults":[[16,30000]],"duration":0.1},
+ {"tag":"width120","faults":[[16,30000]],"duration":0.12}
+]

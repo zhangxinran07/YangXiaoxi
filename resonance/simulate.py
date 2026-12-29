@@ -56,8 +56,9 @@ def setup(scale, dt, scheme='margin', filter_time=None, station=None):
         call(p.conl, 1,all_buses,2,[_i,_i],[50.,50.,0.,50.])
     call(p.conl, _i,_i,3,[_i,_i],[_f]*4)
     # Install pure active power after conversion, before the load flow.
+    install = getattr(station, 'set_power', set_p)
     for b, val in zip(BUSES, mw):
-        set_p(b, val)
+        install(b, val)
     call(p.fdns, [1,0,1,1,1,0,99,0])
     call(p.solved)
     fields = ['PGEN','QGEN','PMAX','QMAX','QMIN','MBASE']
